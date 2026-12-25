@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduZone Hub — Pusat Aplikasi Pembelajaran &amp; Edukasi</title>
+    <meta
+      name="description"
+      content="Akses generator media pembelajaran, permainan edukasi, kuis interaktif, dan kamus online dalam satu hub terpadu EduZone Hub."
+    />
+    <meta
+      name="keywords"
+      content="EduZone Hub, media pembelajaran interaktif, kuis edukasi, permainan edukasi, kamus online, EduZone MPI prompt, EduZone Quiz, Komodo Word Save, Linguaflow, EduZone Kamus"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0369a1" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EduZone Hub" />
+    <meta
+      property="og:title"
+      content="EduZone Hub — Pusat Aplikasi Pembelajaran &amp; Edukasi"
+    />
+    <meta
+      property="og:description"
+      content="Akses generator media pembelajaran, permainan edukasi, kuis interaktif, dan kamus online dalam satu hub terpadu EduZone Hub."
+    />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="EduZone Hub — Pusat Aplikasi Pembelajaran &amp; Edukasi"
+    />
+    <meta
+      name="twitter:description"
+      content="Akses generator media pembelajaran, permainan edukasi, kuis interaktif, dan kamus online dalam satu hub terpadu EduZone Hub."
+    />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EduZone Hub",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "inLanguage": ["id", "en"],
+        "description": "Akses generator media pembelajaran, permainan edukasi, kuis interaktif, dan kamus online dalam satu hub terpadu EduZone Hub.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IDR"
+        },
+        "featureList": [
+          "EduZone MPI prompt — Generator Media Pembelajaran Interaktif",
+          "EduZone Quiz — Game Edukasi Interaktif & Bank Soal",
+          "EduZone Komodo Word Save — Permainan Edukasi Susun Huruf",
+          "EduZone Linguaflow — Kamus Online Bahasa Asing",
+          "EduZone Kamus — Kamus Online Bahasa Indonesia"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        if (localStorage.getItem('eduzone_hub_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+        var savedLang = localStorage.getItem('eduzone_hub_lang_v1');
+        if (savedLang === 'en' || savedLang === 'id') {
+          document.documentElement.lang = savedLang;
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F6F7F9] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-sky-100 selection:text-sky-900 dark:selection:bg-sky-900 dark:selection:text-sky-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "EduZone Hub",
+  "description": "Aplikasi web All-in-One untuk mengakses seluruh ekosistem pembelajaran, permainan edukasi, dan kamus online EduZone dalam satu tempat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
