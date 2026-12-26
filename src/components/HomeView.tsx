@@ -1,7 +1,6 @@
 import {
   Clock,
   Globe,
-  LayoutGrid,
   Moon,
   Plus,
   Search,
@@ -79,9 +78,11 @@ export function HomeView({
             }}
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-700 text-white dark:bg-sky-600">
-              <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <img
+              src="/assets/aistudio/Hitam___Kuning_Retro_Berani_Toko_Kopi_Facebook_Shop_Cover_Square_20261112_192236_0000_e42e6993.png"
+              alt="Logo EduZone Hub"
+              className="h-9 w-9 shrink-0 aspect-square rounded-xl object-cover ring-1 ring-slate-200/80 dark:ring-slate-700/80"
+            />
             <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
               EduZone Hub
             </span>
