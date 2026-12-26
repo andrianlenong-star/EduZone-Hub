@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://edu-zone-hub-3xm7.vercel.app/sitemap.xml

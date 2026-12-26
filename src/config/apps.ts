@@ -10,7 +10,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'EduZone MPI prompt',
     description: 'Generator Media Pembelajaran Interaktif',
     category: 'Edukasi',
-    url: 'https://ez-mpi-andrian-efb46blzu-edu-zone.vercel.app/',
+    url: 'https://ez-mpi-andrian.vercel.app/',
     icon: 'graduation-cap',
   },
   {
@@ -34,7 +34,7 @@ export const DEFAULT_APPS: AppItem[] = [
     name: 'EduZone Linguaflow',
     description: 'Kamus Online Bahasa Asing',
     category: 'Kamus Online',
-    url: 'https://ez-linguaflow-sus9-gnnxbcjw6-edu-zone.vercel.app/',
+    url: 'https://ez-linguaflow-sus9.vercel.app/',
     icon: 'languages',
   },
   {
