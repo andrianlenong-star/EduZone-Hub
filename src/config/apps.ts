@@ -45,12 +45,23 @@ export const DEFAULT_APPS: AppItem[] = [
     url: 'https://ez-kamus-online.vercel.app/',
     icon: 'book-open',
   },
+  {
+    id: 'eduzone-ai',
+    name: 'EduZone AI',
+    description: 'Your Intelligent AI Creation and Learning Assistant',
+    category: 'AI Assistant',
+    url: '/eduzone-ai',
+    route: '/eduzone-ai',
+    isInternal: true,
+    icon: 'sparkles',
+  },
 ];
 
 export const DEFAULT_CATEGORIES = [
   'Edukasi',
   'Permainan Edukasi',
   'Kamus Online',
+  'AI Assistant',
 ] as const;
 
 export const IFRAME_ALLOW_POLICY =

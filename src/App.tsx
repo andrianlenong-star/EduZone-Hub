@@ -3,6 +3,7 @@ import { DEFAULT_APPS } from './config/apps';
 import { AddAppModal } from './components/AddAppModal';
 import { AppViewer } from './components/AppViewer';
 import { HomeView, type RecentAppView } from './components/HomeView';
+import { EduZoneAIApp } from './ai/components/EduZoneAIApp';
 import type { AppItem, NewAppDraft } from './types/app';
 import {
   ALL_CATEGORY,
@@ -10,7 +11,7 @@ import {
   filterApps,
   getCategories,
   MAX_RECENT_APPS,
-  parseHashRoute,
+  parseInitialAppRoute,
   recordRecentApp,
   slugifyAppId,
 } from './utils/hub';
@@ -39,7 +40,9 @@ export default function App() {
     loadRecentEntries(),
   );
   const [activeAppId, setActiveAppId] = useState<string | null>(() =>
-    typeof window !== 'undefined' ? parseHashRoute(window.location.hash) : null,
+    typeof window !== 'undefined'
+      ? parseInitialAppRoute(window.location.pathname, window.location.hash)
+      : null,
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>(ALL_CATEGORY);
@@ -111,13 +114,19 @@ export default function App() {
     ogUrl.content = canonicalUrl;
   }, []);
 
-  // Sinkronisasi navigasi hash agar aman di-refresh tanpa error 404
+  // Sinkronisasi navigasi hash & popstate agar aman di-refresh tanpa error 404
   useEffect(() => {
-    const handleHashChange = () => {
-      setActiveAppId(parseHashRoute(window.location.hash));
+    const handleLocationChange = () => {
+      setActiveAppId(
+        parseInitialAppRoute(window.location.pathname, window.location.hash),
+      );
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+    };
   }, []);
 
   // Reset kategori bila kategori aktif sudah terhapus bersama aplikasi kustom
@@ -162,6 +171,10 @@ export default function App() {
 
   const handleOpenApp = useCallback((app: AppItem) => {
     setActiveAppId(app.id);
+    if (app.isInternal && app.route) {
+      window.history.pushState(null, '', app.route);
+      return;
+    }
     const nextHash = buildAppHash(app.id);
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
@@ -170,6 +183,10 @@ export default function App() {
 
   const handleBackHome = useCallback(() => {
     setActiveAppId(null);
+    if (window.location.pathname === '/eduzone-ai') {
+      window.history.pushState(null, '', '/');
+      return;
+    }
     if (window.location.hash && window.location.hash !== '#') {
       window.history.replaceState(
         null,
@@ -238,6 +255,16 @@ export default function App() {
   const handleCloseAddModal = useCallback(() => {
     setIsAddModalOpen(false);
   }, []);
+
+  if (activeApp?.isInternal && activeApp.id === 'eduzone-ai') {
+    return (
+      <EduZoneAIApp
+        locale={locale}
+        onToggleLocale={handleToggleLocale}
+        onBackToHub={handleBackHome}
+      />
+    );
+  }
 
   if (activeApp) {
     return (

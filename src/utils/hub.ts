@@ -141,6 +141,10 @@ export function parseHashRoute(hash: string): string | null {
   const cleaned = hash.replace(/^#\/?/, '').trim();
   if (!cleaned) return null;
 
+  if (cleaned === 'eduzone-ai') {
+    return 'eduzone-ai';
+  }
+
   if (cleaned.startsWith('app/')) {
     const rawId = cleaned.slice(4).trim();
     if (!rawId) return null;
@@ -153,8 +157,17 @@ export function parseHashRoute(hash: string): string | null {
   return null;
 }
 
+export function parseInitialAppRoute(pathname: string, hash: string): string | null {
+  const normalizedPath = pathname.replace(/\/+$/, '');
+  if (normalizedPath === '/eduzone-ai') {
+    return 'eduzone-ai';
+  }
+  return parseHashRoute(hash);
+}
+
 export function buildAppHash(appId: string | null): string {
   if (!appId) return '#';
+  if (appId === 'eduzone-ai') return '#/eduzone-ai';
   return `#app/${encodeURIComponent(appId)}`;
 }
 

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "highlight.js/styles/github-dark.min.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -27,5 +29,101 @@
   html.dark body {
     background-color: #0b1120;
     color: #f1f5f9;
+  }
+}
+
+@layer components {
+  .ez-markdown {
+    line-height: 1.7;
+    color: #e2e8f0;
+    word-break: break-word;
+  }
+  .ez-markdown > :first-child {
+    margin-top: 0;
+  }
+  .ez-markdown > :last-child {
+    margin-bottom: 0;
+  }
+  .ez-markdown p {
+    margin: 0.65rem 0;
+  }
+  .ez-markdown h1,
+  .ez-markdown h2,
+  .ez-markdown h3,
+  .ez-markdown h4 {
+    color: #f8fafc;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 1.15rem 0 0.5rem;
+  }
+  .ez-markdown h1 { font-size: 1.35rem; }
+  .ez-markdown h2 { font-size: 1.18rem; }
+  .ez-markdown h3 { font-size: 1.05rem; }
+  .ez-markdown ul {
+    list-style: disc;
+    padding-left: 1.4rem;
+    margin: 0.55rem 0;
+  }
+  .ez-markdown ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+    margin: 0.55rem 0;
+  }
+  .ez-markdown li {
+    margin: 0.25rem 0;
+  }
+  .ez-markdown blockquote {
+    border-left: 3px solid #3b82f6;
+    background: rgba(30, 41, 59, 0.55);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+    color: #cbd5e1;
+    margin: 0.75rem 0;
+  }
+  .ez-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0;
+    font-size: 0.875rem;
+  }
+  .ez-markdown th,
+  .ez-markdown td {
+    border: 1px solid #334155;
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+  }
+  .ez-markdown th {
+    background: #1e293b;
+    color: #f8fafc;
+    font-weight: 600;
+  }
+  .ez-markdown a {
+    color: #60a5fa;
+    text-decoration: underline;
+  }
+  .ez-markdown hr {
+    border: 0;
+    border-top: 1px solid #1e293b;
+    margin: 1rem 0;
+  }
+  .ez-markdown :not(pre) > code {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid #334155;
+    border-radius: 0.35rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.85em;
+    color: #c4b5fd;
+  }
+  .ez-markdown p,
+  .ez-markdown li {
+    line-height: 1.85;
+  }
+  .ez-markdown .katex {
+    line-height: 1.4;
+    padding: 0 0.08rem;
+  }
+  .ez-markdown .katex-display {
+    overflow-x: auto;
+    padding: 0.65rem 0;
   }
 }

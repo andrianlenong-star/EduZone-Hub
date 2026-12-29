@@ -53,6 +53,8 @@ export function getCategoryIconStyle(category: string): string {
       return 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950/70 dark:text-emerald-300 dark:ring-emerald-800/70';
     case 'Kamus Online':
       return 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100 dark:bg-indigo-950/70 dark:text-indigo-300 dark:ring-indigo-800/70';
+    case 'AI Assistant':
+      return 'bg-violet-50 text-violet-700 ring-1 ring-violet-100 dark:bg-violet-950/70 dark:text-violet-300 dark:ring-violet-800/70';
     default:
       return 'bg-slate-100 text-slate-700 ring-1 ring-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700';
   }

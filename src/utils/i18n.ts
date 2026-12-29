@@ -248,7 +248,12 @@ const CATEGORY_EN_MAP: Record<string, string> = {
   Edukasi: 'Education',
   'Permainan Edukasi': 'Educational Games',
   'Kamus Online': 'Online Dictionary',
+  'AI Assistant': 'AI Assistant',
   Lainnya: 'Other',
+};
+
+const CATEGORY_ID_MAP: Record<string, string> = {
+  'AI Assistant': 'Asisten AI',
 };
 
 const DEFAULT_APP_DESC_EN: Record<string, string> = {
@@ -256,6 +261,11 @@ const DEFAULT_APP_DESC_EN: Record<string, string> = {
   'eduzone-komodo-word-save': 'Educational Word Scramble Game',
   'eduzone-linguaflow': 'Online Foreign Language Dictionary',
   'eduzone-kamus': 'Online Indonesian Dictionary',
+  'eduzone-ai': 'Your Intelligent AI Creation and Learning Assistant',
+};
+
+const DEFAULT_APP_DESC_ID: Record<string, string> = {
+  'eduzone-ai': 'Asisten AI Cerdas untuk Kreasi dan Pembelajaran Anda',
 };
 
 const ICON_LABEL_EN: Record<AppIconKey, string> = {
@@ -277,12 +287,15 @@ export function getCategoryDisplayLabel(category: string, locale: Locale): strin
   if (locale === 'en') {
     return CATEGORY_EN_MAP[category] ?? category;
   }
-  return category;
+  return CATEGORY_ID_MAP[category] ?? category;
 }
 
 export function getAppDescriptionDisplay(app: AppItem, locale: Locale): string {
   if (locale === 'en' && !app.isCustom && DEFAULT_APP_DESC_EN[app.id]) {
     return DEFAULT_APP_DESC_EN[app.id];
+  }
+  if (locale === 'id' && !app.isCustom && DEFAULT_APP_DESC_ID[app.id]) {
+    return DEFAULT_APP_DESC_ID[app.id];
   }
   return app.description;
 }

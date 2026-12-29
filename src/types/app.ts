@@ -20,6 +20,8 @@ export interface AppItem {
   url: string;
   icon: AppIconKey;
   isCustom?: boolean;
+  isInternal?: boolean;
+  route?: string;
   addedAt?: number;
 }
 

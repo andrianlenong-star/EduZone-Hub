@@ -7,6 +7,7 @@ import {
   filterApps,
   getCategories,
   parseHashRoute,
+  parseInitialAppRoute,
   recordRecentApp,
   resolveRecentApps,
   sanitizeExternalUrl,
@@ -15,14 +16,22 @@ import {
 } from './hub';
 import { DEFAULT_APPS } from '../config/apps';
 
-test('DEFAULT_APPS contains all 5 EduZone applications with safe URLs', () => {
-  assert.equal(DEFAULT_APPS.length, 5);
-  for (const app of DEFAULT_APPS) {
+test('DEFAULT_APPS contains all 5 original EduZone apps plus internal EduZone AI', () => {
+  assert.equal(DEFAULT_APPS.length, 6);
+  const externalApps = DEFAULT_APPS.filter((app) => !app.isInternal);
+  assert.equal(externalApps.length, 5);
+  for (const app of externalApps) {
     assert.ok(app.id.length > 0);
     assert.ok(app.name.length > 0);
     assert.ok(app.category.length > 0);
     assert.notEqual(sanitizeExternalUrl(app.url), null);
   }
+  const aiApp = DEFAULT_APPS.find((app) => app.id === 'eduzone-ai');
+  assert.ok(aiApp);
+  assert.equal(aiApp.isInternal, true);
+  assert.equal(aiApp.route, '/eduzone-ai');
+  assert.equal(aiApp.category, 'AI Assistant');
+  assert.equal(aiApp.icon, 'sparkles');
 });
 
 test('sanitizeExternalUrl accepts https/http and blocks unsafe protocols', () => {
@@ -94,6 +103,7 @@ test('getCategories puts Semua first and deduplicates categories', () => {
     'Edukasi',
     'Permainan Edukasi',
     'Kamus Online',
+    'AI Assistant',
   ]);
 });
 
@@ -150,13 +160,17 @@ test('resolveRecentApps drops deleted app IDs gracefully', () => {
   );
 });
 
-test('parseHashRoute and buildAppHash round-trip cleanly', () => {
+test('parseHashRoute, parseInitialAppRoute, and buildAppHash round-trip cleanly', () => {
   assert.equal(parseHashRoute(''), null);
   assert.equal(parseHashRoute('#'), null);
   assert.equal(parseHashRoute('#app/eduzone-kamus'), 'eduzone-kamus');
   assert.equal(parseHashRoute('#/app/eduzone-kamus'), 'eduzone-kamus');
+  assert.equal(parseHashRoute('#/eduzone-ai'), 'eduzone-ai');
+  assert.equal(parseInitialAppRoute('/eduzone-ai', ''), 'eduzone-ai');
+  assert.equal(parseInitialAppRoute('/', '#/eduzone-ai'), 'eduzone-ai');
   assert.equal(buildAppHash(null), '#');
   assert.equal(buildAppHash('eduzone-kamus'), '#app/eduzone-kamus');
+  assert.equal(buildAppHash('eduzone-ai'), '#/eduzone-ai');
 });
 
 test('extractHostname removes www prefix and returns clean host', () => {
